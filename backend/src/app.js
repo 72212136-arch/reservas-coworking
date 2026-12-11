@@ -1,0 +1,13 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const path = require('path');
+const app = express();
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:5173' }));
+app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.get('/api/health', (req, res) => res.json({ ok: true, estado: 'activo' }));
+app.use('/api', require('./routes/index.routes'));
+app.use(require('./middlewares/error.middleware'));
+module.exports = app;

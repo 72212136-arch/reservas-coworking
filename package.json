@@ -1,0 +1,13 @@
+{
+  "name": "reservas-coworking",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "instalar": "npm install --prefix backend && npm install --prefix frontend",
+    "seed": "npm run seed --prefix backend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "concurrently -n API,WEB -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\""
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}

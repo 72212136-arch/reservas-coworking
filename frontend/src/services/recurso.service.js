@@ -1,0 +1,11 @@
+import { apiClient } from './apiClient';
+const enviar = (url, method, body) => apiClient(url, { method, body: body && JSON.stringify(body) });
+export const listarEspacios = f => apiClient(`/espacios?${new URLSearchParams(f)}`);
+export const guardarEspacio = (id, formData) => apiClient(id ? `/espacios/${id}` : '/espacios', { method: id ? 'PUT' : 'POST', body: formData });
+export const eliminarEspacio = id => enviar(`/espacios/${id}`, 'DELETE');
+export const listar = ruta => apiClient(ruta).then(r => r.data);
+export const reservar = datos => enviar('/reservas', 'POST', datos);
+export const cambiarReserva = (id, accion) => enviar(`/reservas/${id}/${accion}`, 'PATCH');
+export const pagar = (id, metodo) => enviar(`/reservas/${id}/pago`, 'POST', { metodo });
+export const confirmarPago = id => enviar(`/pagos/${id}/confirmar`, 'PATCH');
+export const cambiarRol = (id, rol) => enviar(`/usuarios/${id}/rol`, 'PATCH', { rol });
