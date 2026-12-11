@@ -11,9 +11,9 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   dateStrings: true,
   decimalNumbers: true,
-  // SSL solo si DB_SSL=true (en tu computadora no hace falta)
+  // TLS cifra la conexión; Railway MySQL presenta un certificado autofirmado.
   ssl: process.env.DB_SSL === 'true'
-    ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
+    ? { minVersion: 'TLSv1.2', rejectUnauthorized: false }
     : undefined
 });
 
